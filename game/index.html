@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Forge — forge words at the anvil</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-screen="title">
+<div id="app">
+  <header>
+    <h1>⚒️ WORD FORGE<small>a blacksmith word-crafting game</small></h1>
+    <span id="coins">0 coins</span><span id="round">Round 1 / 5</span>
+  </header>
+
+  <section class="panel" id="howto">
+    <h2>HOW TO PLAY</h2>
+    <ul>
+      <li><b>Orders:</b> each round, 3 customers order a word (length, letter, points…). Forge a word that fits an order to fill it — <b>+15 coins</b> per order.</li>
+      <li><b>Forging:</b> type letters from your 7 ingots (or click the tiles), then press <b>Enter</b>. Forged ingots are consumed; fresh ones are drawn from the bag.</li>
+      <li><b>RARE-LETTER HEAT:</b> a word with <b>Q, Z, X or J</b> earns <b>double coins</b>.</li>
+      <li><b>QUENCH:</b> forge with all 7 ingots at once for <b>+25 coins</b>.</li>
+      <li><b>OVERHEAT:</b> forge the same letter twice in a row and it locks for one turn — forge other letters!</li>
+      <li><b>Goal:</b> 5 rounds, 3 orders each. Most coins wins. <b>Backspace</b> deletes, <b>M</b> melts the rack for fresh ingots.</li>
+    </ul>
+    <div class="actions"><button class="big" id="startBtn" type="button">🔥 Light the forge — start</button></div>
+  </section>
+
+  <section class="panel" id="playPanel">
+    <h2>CUSTOMER ORDERS</h2>
+    <div id="orders"></div>
+    <h2 style="margin-top:14px">YOUR INGOTS</h2>
+    <div id="rack"></div>
+    <div id="word">— type a word —</div>
+    <div id="feedback"></div>
+    <div id="heat"></div>
+    <div class="actions">
+      <button class="big" id="forgeBtn" type="button">Forge it! (Enter)</button>
+      <button class="big ghost" id="meltBtn" type="button">Melt rack (M)</button>
+      <button class="big ghost" id="nextBtn" type="button">End round →</button>
+    </div>
+    <div id="log"></div>
+    <div id="best" style="margin-top:8px;color:#ffd98a"></div>
+  </section>
+
+  <section class="panel" id="endPanel">
+    <h2>🏆 THE FORGE COOLS — FINAL TALLY</h2>
+    <div id="endTally"></div>
+    <div class="actions"><button class="big" id="againBtn" type="button">Forge again</button></div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
